@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:movie_akram/provider/favorite_provider.dart';
 
-class GenreScreen extends StatefulWidget {
+class GenreScreen extends ConsumerStatefulWidget {
   const GenreScreen({super.key});
 
   @override
-  State<GenreScreen> createState() => _GenreScreenState();
+  ConsumerState<GenreScreen> createState() => _GenreScreenState();
 }
 
-class _GenreScreenState extends State<GenreScreen> {
+class _GenreScreenState extends ConsumerState<GenreScreen> {
   String? selectedGenre;
 
-  // Daftar genre
   final List<Map<String, dynamic>> genres = const [
     {'name': 'Action', 'icon': Icons.sports_rounded, 'color': Colors.red},
     {'name': 'Adventure', 'icon': Icons.landscape_rounded, 'color': Colors.orange},
@@ -22,39 +23,44 @@ class _GenreScreenState extends State<GenreScreen> {
     {'name': 'Sci-Fi', 'icon': Icons.science_rounded, 'color': Colors.green},
   ];
 
-  // Data film berdasarkan genre
   final Map<String, List<Map<String, String>>> moviesByGenre = {
     'Action': [
       {'title': 'Avengers', 'poster': 'assets/images/AVENGERS.jpg'},
-      {'title': 'Nezha 2', 'poster': 'assets/images/NEZHA 2.jpg'},
+      {'title': 'Dora', 'poster': 'assets/images/In theaters August 2, 2019.jpeg'},
     ],
     'Horror': [
       {'title': 'Kuasa Gelap', 'poster': 'assets/images/KUASA GELAP.jpg'},
       {'title': 'Muslihat', 'poster': 'assets/images/MUSLIHAT.jpg'},
+      {'title': 'Jalan Pulang', 'poster': 'assets/images/JALAN PULANG.jpg'},
+      {'title': 'Sewu Dino', 'poster': 'assets/images/SEWU DINO.jpg'},
     ],
     'Romance': [
       {'title': 'Lovely Runner', 'poster': 'assets/images/#lovelyrunner #선재업고튀어 #kdrama #graphicdesign….jpeg'},
       {'title': 'Alice in Wonderland', 'poster': 'assets/images/A sequel to the movie, Through the Looking-Glass….jpeg'},
+      {'title': 'Yukari', 'poster': 'assets/images/©2017 by Yukari  buat yang suka nonton film_drama….jpeg'},
     ],
     'Animation': [
       {'title': 'Jumbo', 'poster': 'assets/images/JUMBO.jpg'},
       {'title': 'Demon Slayer', 'poster': 'assets/images/DEMON SLAYER.jpg'},
+      {'title': 'Nezha 2', 'poster': 'assets/images/NEZHA 2.jpg'},
+      {'title': 'Sekaiwa', 'poster': 'assets/images/f6640f22-4436-40d7-a23d-f1e6de5c1f62.jpeg'},
     ],
   };
 
   @override
   Widget build(BuildContext context) {
-    final genreList = genres;
+    final favorites = ref.watch(favoriteProvider);
+
     final movieList = selectedGenre != null ? moviesByGenre[selectedGenre] ?? [] : [];
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color.fromARGB(255, 33, 35, 34),
       appBar: AppBar(
         title: Text(
           selectedGenre == null ? 'Select a Genre' : '$selectedGenre Movies',
           style: const TextStyle(color: Colors.white),
         ),
-        backgroundColor: Colors.black,
+        backgroundColor: const Color.fromARGB(255, 224, 5, 93),
         elevation: 0,
         leading: selectedGenre != null
             ? IconButton(
@@ -68,7 +74,7 @@ class _GenreScreenState extends State<GenreScreen> {
         child: selectedGenre == null
             ? GridView.builder(
                 padding: const EdgeInsets.all(16),
-                itemCount: genreList.length,
+                itemCount: genres.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 16,
@@ -76,7 +82,7 @@ class _GenreScreenState extends State<GenreScreen> {
                   childAspectRatio: 1.2,
                 ),
                 itemBuilder: (context, index) {
-                  final genre = genreList[index];
+                  final genre = genres[index];
                   return InkWell(
                     onTap: () => setState(() => selectedGenre = genre['name']),
                     child: Container(
@@ -109,6 +115,7 @@ class _GenreScreenState extends State<GenreScreen> {
                 itemCount: movieList.length,
                 itemBuilder: (context, index) {
                   final movie = movieList[index];
+                  final isFav = favorites.contains(movie['title']);
                   return Card(
                     color: Colors.grey[900],
                     shape: RoundedRectangleBorder(
@@ -128,13 +135,15 @@ class _GenreScreenState extends State<GenreScreen> {
                         movie['title']!,
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                       ),
-                      subtitle: const Text('Tap to add to Favorite', style: TextStyle(color: Colors.white70)),
-                      trailing: const Icon(Icons.favorite_border, color: Colors.amber),
-                      onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('${movie['title']} added to favorites!')),
-                        );
-                      },
+                      trailing: IconButton(
+                        icon: Icon(
+                          isFav ? Icons.favorite : Icons.favorite_border,
+                          color: isFav ? Colors.amber : Colors.white54,
+                        ),
+                        onPressed: () {
+                          ref.read(favoriteProvider.notifier).toggleFavorite(movie['title']!);
+                        },
+                      ),
                     ),
                   );
                 },

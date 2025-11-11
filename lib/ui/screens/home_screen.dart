@@ -1,199 +1,227 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'widgets/movie_list.dart';
+import 'package:carousel_slider/carousel_slider.dart' as cs;
+import 'movie_detail_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  // Data Gambar (Gunakan aset lokal yang sudah Anda upload, diulang seperlunya)
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  String searchQuery = ''; // untuk menyimpan teks pencarian
+
+  // Data gambar film
+  final List<Map<String, String>> movieData = const [
+    {'title': 'NEZHA 2', 'poster': 'assets/images/NEZHA 2.jpg'},
+    {'title': 'MUSLIHAT', 'poster': 'assets/images/MUSLIHAT.jpg'},
+    {'title': 'JUMBO', 'poster': 'assets/images/JUMBO.jpg'},
+    {'title': 'DEMON SLAYER', 'poster': 'assets/images/DEMON SLAYER.jpg'},
+    {'title': 'KUASA GELAP', 'poster': 'assets/images/KUASA GELAP.jpg'},
+    {'title': 'AVENGERS', 'poster': 'assets/images/AVENGERS.jpg'},
+  ];
+
   final List<String> trendingPosters = const [
     'assets/images/SEWU DINO.jpg',
     'assets/images/NEZHA 2.jpg',
     'assets/images/MUSLIHAT.jpg',
     'assets/images/KUASA GELAP.jpg',
     'assets/images/JUMBO.jpg',
-    'assets/images/JALAN PULANG.jpg',
-    'assets/images/In theaters August 2, 2019.jpeg',
-    'assets/images/f6640f22-4436-40d7-a23d-f1e6de5c1f62.jpeg',
-    'assets/images/DEMON SLAYER.jpg',
-    'assets/images/AVENGERS.jpg',
-    'assets/images/A sequel to the movie, Through the Looking-Glass….jpeg',
-    'assets/images/©2017 by Yukari  buat yang suka nonton film_drama….jpeg',
-    'assets/images/#lovelyrunner #선재업고튀어 #kdrama #graphicdesign….jpeg',
-
-    // ... ulangi path gambar lain hingga minimal 15 item
   ];
 
   final List<String> popularPosters = const [
-   'assets/images/SEWU DINO.jpg',
-    'assets/images/NEZHA 2.jpg',
-    'assets/images/MUSLIHAT.jpg',
-    'assets/images/KUASA GELAP.jpg',
-    'assets/images/JUMBO.jpg',
+    'assets/images/AVENGERS.jpg',
     'assets/images/JALAN PULANG.jpg',
     'assets/images/In theaters August 2, 2019.jpeg',
-    'assets/images/f6640f22-4436-40d7-a23d-f1e6de5c1f62.jpeg',
     'assets/images/DEMON SLAYER.jpg',
-    'assets/images/AVENGERS.jpg',
-    'assets/images/A sequel to the movie, Through the Looking-Glass….jpeg',
-    'assets/images/©2017 by Yukari  buat yang suka nonton film_drama….jpeg',
-    'assets/images/#lovelyrunner #선재업고튀어 #kdrama #graphicdesign….jpeg',
-    // ... ulangi path gambar lain hingga minimal 15 item
   ];
 
   final List<String> topRatedPosters = const [
-    'assets/images/SEWU DINO.jpg',
-    'assets/images/NEZHA 2.jpg',
-    'assets/images/MUSLIHAT.jpg',
-    'assets/images/KUASA GELAP.jpg',
-    'assets/images/JUMBO.jpg',
-    'assets/images/JALAN PULANG.jpg',
-    'assets/images/In theaters August 2, 2019.jpeg',
     'assets/images/f6640f22-4436-40d7-a23d-f1e6de5c1f62.jpeg',
-    'assets/images/DEMON SLAYER.jpg',
-    'assets/images/AVENGERS.jpg',
     'assets/images/A sequel to the movie, Through the Looking-Glass….jpeg',
     'assets/images/©2017 by Yukari  buat yang suka nonton film_drama….jpeg',
     'assets/images/#lovelyrunner #선재업고튀어 #kdrama #graphicdesign….jpeg',
-    // ... ulangi path gambar lain hingga minimal 15 item
-  ];
-
-  // Data gambar film yang sudah dipindahkan ke folder assets/images
-  final List<Map<String, String>> movieData = const [
-    {
-      'title': 'NEZHA 2',
-      'poster': 'assets/images/NEZHA 2.jpg', // <--- JALUR LOKAL BARU
-    },
-    {
-      'title': 'MUSLIHAT',
-      'poster': 'assets/images/MUSLIHAT.jpg', // <--- JALUR LOKAL BARU
-    },
-    {
-      'title': 'JUMBO',
-      'poster': 'assets/images/JUMBO.jpg', // <--- JALUR LOKAL BARU
-    },
-    {
-      'title': 'DEMON SLAYER',
-      'poster': 'assets/images/DEMON SLAYER.jpg', // <--- JALUR LOKAL BARU
-    },
   ];
 
   @override
   Widget build(BuildContext context) {
-    // Tidak perlu membuat list cards secara eksplisit jika menggunakan cardBuilder
+    // Filter movieData sesuai query
+    final filteredMovies = movieData
+        .where((movie) =>
+            movie['title']!.toLowerCase().contains(searchQuery.toLowerCase()))
+        .toList();
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Movie Reels', style: TextStyle(color: Colors.white)),
-        backgroundColor: Colors.black, // Tema gelap
+        title: const Text('Watchlix', style: TextStyle(color: Colors.white)),
+        backgroundColor: Colors.black,
         elevation: 0,
-        actions: const [
-          // Tambahkan ikon pencarian
-          Padding(
-            padding: EdgeInsets.only(right: 16.0),
-            child: Icon(Icons.search, color: Colors.white),
-          ),
-        ],
-        iconTheme: const IconThemeData(color: Colors.white),
       ),
-
-      backgroundColor: Colors.black,
-
+      backgroundColor: const Color.fromARGB(255, 255, 19, 149),
       body: SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Header "Now Playing"
-            const Padding(
-              padding: EdgeInsets.only(left: 16.0, top: 16.0, bottom: 8.0),
-              child: Text(
-                'Fun Movies',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+            // 🔍 Input Search
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: TextField(
+                onChanged: (value) {
+                  setState(() {
+                    searchQuery = value;
+                  });
+                },
+                decoration: InputDecoration(
+                  hintText: 'Search movies...',
+                  prefixIcon: const Icon(Icons.search, color: Colors.black54),
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
                 ),
               ),
             ),
 
-            SizedBox(
-              height: 400, // Tinggikan sedikit agar gambar lebih jelas
-              child: CardSwiper(
-                // Ambil jumlah card dari data film
-                cardsCount: movieData.length,
-                // Gunakan cardBuilder untuk membuat card dari data film
-                cardBuilder:
-                    (context, index, percentThresholdX, percentThresholdY) {
-                      final movie = movieData[index];
+            // Jika user sedang mencari
+            if (searchQuery.isNotEmpty)
+              filteredMovies.isEmpty
+                  ? const Padding(
+                      padding: EdgeInsets.all(16.0),
+                      child: Center(
+                        child: Text(
+                          'No movies found 😢',
+                          style: TextStyle(color: Colors.white, fontSize: 18),
+                        ),
+                      ),
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: filteredMovies.length,
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                          childAspectRatio: 0.7,
+                        ),
+                        itemBuilder: (context, index) {
+                          final movie = filteredMovies[index];
+                          return _buildMovieCard(
+                              movie['poster']!, movie['title']!);
+                        },
+                      ),
+                    )
 
-                      return _buildMovieCard(movie['poster']!, movie['title']!);
-                    },
+            // Jika tidak sedang mencari → tampilkan halaman utama
+            else ...[
+              const Padding(
+                padding: EdgeInsets.only(left: 16.0, top: 16.0, bottom: 8.0),
+                child: Text(
+                  'Movie Reels',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
               ),
-            ),
 
-            // Bagian Scroll Horizontal
-            MovieList(title: 'Trending', posters: trendingPosters),
-            MovieList(title: 'Popular', posters: popularPosters),
-            MovieList(title: 'Top Rated', posters: topRatedPosters),
+              cs.CarouselSlider(
+                options: cs.CarouselOptions(
+                  height: 400,
+                  autoPlay: true,
+                  enlargeCenterPage: true,
+                  viewportFraction: 0.9,
+                  autoPlayInterval: const Duration(seconds: 3),
+                  autoPlayAnimationDuration: const Duration(milliseconds: 800),
+                  enableInfiniteScroll: true,
+                ),
+                items: movieData.map((movie) {
+                  return Builder(
+                    builder: (BuildContext context) {
+                      return _buildMovieCard(
+                          movie['poster']!, movie['title']!);
+                    },
+                  );
+                }).toList(),
+              ),
+
+              MovieList(title: 'Trending', posters: trendingPosters),
+              MovieList(title: 'Popular', posters: popularPosters),
+              MovieList(title: 'Top Rated', posters: topRatedPosters),
+            ],
           ],
         ),
       ),
     );
   }
 
-  // Widget Pembantu untuk Card Film (Swiper)
-  Widget _buildMovieCard(String imageUrl, String title) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16.0), // Berikan sudut melengkung
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // 1. Gambar Poster Film
-          Image.asset(
-            imageUrl,
-            fit: BoxFit.cover, // Pastikan gambar mengisi seluruh area
-            // Placeholder jika gagal
+  // Widget Pembantu untuk Card Film
+   Widget _buildMovieCard(String imageUrl, String title) {
+    return GestureDetector(
+      onTap: () {
+        // Navigasi ke halaman detail
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => MovieDetailScreen(
+              title: title,
+              poster: imageUrl,
+            ),
           ),
-
-          // 2. Overlay Gradien Hitam di Bawah (untuk kejelasan teks)
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.transparent, Colors.black87],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: [0.5, 1.0], // Gradasi mulai dari tengah ke bawah
+        );
+      },
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16.0),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(imageUrl, fit: BoxFit.cover),
+            Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Colors.transparent, Colors.black87],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.5, 1.0],
+                ),
               ),
             ),
-          ),
-
-          // 3. Judul Film dan Detail di Bawah
-          Positioned(
-            bottom: 20,
-            left: 20,
-            right: 20,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+            Positioned(
+              bottom: 20,
+              left: 20,
+              right: 20,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Play Now',
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Play Now',
+                    style: TextStyle(color: Colors.white70, fontSize: 14),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
