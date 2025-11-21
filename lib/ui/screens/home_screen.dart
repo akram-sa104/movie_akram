@@ -30,6 +30,12 @@ class _HomeScreenState extends State<HomeScreen> {
     'assets/images/MUSLIHAT.jpg',
     'assets/images/KUASA GELAP.jpg',
     'assets/images/JUMBO.jpg',
+    'assets/images/top gun.jpg',
+    'assets/images/the raid.jpg',
+    'assets/images/mission impossible.jpg',
+    'assets/images/the lord of the rings.jpeg',
+    'assets/images/pirates of the caribbean.jpeg',
+    'assets/images/jumanji.jpeg',
   ];
 
   final List<String> popularPosters = const [
@@ -37,6 +43,12 @@ class _HomeScreenState extends State<HomeScreen> {
     'assets/images/JALAN PULANG.jpg',
     'assets/images/In theaters August 2, 2019.jpeg',
     'assets/images/DEMON SLAYER.jpg',
+    'assets/images/the dark knight.jpg',
+    'assets/images/mad max fury road.jpg',
+    'assets/images/gladiator.jpg',
+    'assets/images/National Treasure Edge of History Poster.jpeg',
+    'assets/images/The Revenant (2015).jpeg',
+    'assets/images/Indiana Jones and the Last Crusade.jpeg',
   ];
 
   final List<String> topRatedPosters = const [
@@ -44,6 +56,12 @@ class _HomeScreenState extends State<HomeScreen> {
     'assets/images/A sequel to the movie, Through the Looking-Glass….jpeg',
     'assets/images/©2017 by Yukari  buat yang suka nonton film_drama….jpeg',
     'assets/images/#lovelyrunner #선재업고튀어 #kdrama #graphicdesign….jpeg',
+    'assets/images/john wick 4.jpg',
+    'assets/images/extraction.jpg',
+    'assets/images/The Jungle Book (2016).jpeg',
+    'assets/images/uncharted.jpg',
+    'assets/images/the hobbit an unexpected journey.jpeg',
+    'assets/images/life of pi.jpeg',
   ];
 
   @override
@@ -60,11 +78,22 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.black,
         elevation: 0,
       ),
-      backgroundColor: const Color.fromARGB(255, 255, 19, 149),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+        body: Container(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        colors: [
+          Color(0xFF0A0014),
+    Color(0xFF2C003E),
+        ],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ),
+    ),
+
+    child: SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
             // 🔍 Input Search
             Padding(
               padding: const EdgeInsets.all(16.0),
@@ -161,6 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
+    ),
     );
   }
 

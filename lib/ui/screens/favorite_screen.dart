@@ -9,48 +9,77 @@ class FavoriteScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final favorites = ref.watch(favoriteProvider);
 
-    if (favorites.isEmpty) {
-      return Scaffold(
-        backgroundColor: const Color.fromARGB(255, 242, 6, 140),
-        appBar: AppBar(
-          title: const Text('Your Favorites', style: TextStyle(color: Colors.white)),
-          backgroundColor: Colors.black,
+   if (favorites.isEmpty) {
+  return Scaffold(
+    appBar: AppBar(
+      title: const Text(
+        'Your Favorites',
+        style: TextStyle(color: Colors.white),
+      ),
+      backgroundColor: Colors.black,
+    ),
+    body: Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            Color(0xFF0A0014),
+            Color(0xFF2C003E),
+          ],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
         ),
-        body: const Center(
+      ),
+      child: const Center(
           child: Text(
             'No favorites yet!',
             style: TextStyle(color: Colors.white70, fontSize: 18),
           ),
+      ),
         ),
       );
     }
 
-    return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 211, 5, 108),
-      appBar: AppBar(
-        title: const Text('Your Favorites', style: TextStyle(color: Colors.white)),
-        backgroundColor: const Color.fromARGB(255, 0, 0, 0),
+   return Scaffold(
+  appBar: AppBar(
+    title: const Text('Your Favorites', style: TextStyle(color: Colors.white)),
+    backgroundColor: Colors.black,
+  ),
+  body: Container(
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(
+        colors: [
+          Color(0xFF0A0014),
+          Color(0xFF2C003E),
+        ],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(12),
-        itemCount: favorites.length,
-        itemBuilder: (context, index) {
-          final title = favorites.elementAt(index);
-          return Card(
-            color: Colors.grey[900],
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            child: ListTile(
-              leading: const Icon(Icons.movie, color: Colors.amber),
-              title: Text(title, style: const TextStyle(color: Colors.white)),
-              trailing: IconButton(
-                icon: const Icon(Icons.delete, color: Colors.red),
-                onPressed: () => ref.read(favoriteProvider.notifier).toggleFavorite(title),
-              ),
+    ),
+    child: ListView.builder(
+      padding: const EdgeInsets.all(12),
+      itemCount: favorites.length,
+      itemBuilder: (context, index) {
+        final title = favorites.elementAt(index);
+
+        return Card(
+          color: Colors.white.withOpacity(0.1),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          child: ListTile(
+            leading: const Icon(Icons.movie, color: Colors.amber),
+            title: Text(title, style: const TextStyle(color: Colors.white)),
+            trailing: IconButton(
+              icon: const Icon(Icons.delete, color: Colors.red),
+              onPressed: () =>
+                  ref.read(favoriteProvider.notifier).toggleFavorite(title),
             ),
-          );
-        },
-      ),
-    );
+          ),
+        );
+      },
+    ),
+  ),
+);
   }
 }

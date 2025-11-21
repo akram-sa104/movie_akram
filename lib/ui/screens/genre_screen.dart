@@ -27,8 +27,29 @@ class _GenreScreenState extends ConsumerState<GenreScreen> {
     'Action': [
       {'title': 'Avengers', 'poster': 'assets/images/AVENGERS.jpg'},
       {'title': 'Dora', 'poster': 'assets/images/In theaters August 2, 2019.jpeg'},
+      {'title': 'Extraction', 'poster': 'assets/images/extraction.jpg'},
+      {'title': 'John Wick 4', 'poster': 'assets/images/john wick 4.jpg'},
+      {'title': 'Gladiator', 'poster': 'assets/images/gladiator.jpg'},
+      {'title': 'Mad Max Fury Road', 'poster': 'assets/images/mad max fury road.jpg'},
+      {'title': 'The Dark Knight', 'poster': 'assets/images/the dark knight.jpg'},
+      {'title': 'Mission Impossible', 'poster': 'assets/images/mission impossible.jpg'},
+      {'title': 'The Raid', 'poster': 'assets/images/the raid.jpg'},
+      {'title': 'Top Gun', 'poster': 'assets/images/top gun.jpg'},
     ],
-    'Horror': [
+
+    'Adventure': [
+      {'title': 'The Lord of The Rings', 'poster': 'assets/images/the lord of the rings.jpeg'},
+      {'title': 'Pirates of The Caribbean', 'poster': 'assets/images/pirates of the caribbean.jpeg'},
+      {'title': 'Jumanji', 'poster': 'assets/images/jumanji.jpeg'},
+      {'title': 'Indiana Jones', 'poster': 'assets/images/Indiana Jones and the Last Crusade.jpeg'},
+      {'title': 'The Revenant', 'poster': 'assets/images/The Revenant (2015).jpeg'},
+      {'title': 'Life of Pi', 'poster': 'assets/images/life of pi.jpeg'},
+      {'title': 'The Hobbit', 'poster': 'assets/images/the hobbit an unexpected journey.jpeg'},
+      {'title': 'National Treasure', 'poster': 'assets/images/National Treasure Edge of History Poster.jpeg'},
+      {'title': 'The Jungle Book', 'poster': 'assets/images/The Jungle Book (2016).jpeg'},
+      {'title': 'Uncharted', 'poster': 'assets/images/uncharted.jpg'},
+    ],
+        'Horror': [
       {'title': 'Kuasa Gelap', 'poster': 'assets/images/KUASA GELAP.jpg'},
       {'title': 'Muslihat', 'poster': 'assets/images/MUSLIHAT.jpg'},
       {'title': 'Jalan Pulang', 'poster': 'assets/images/JALAN PULANG.jpg'},
