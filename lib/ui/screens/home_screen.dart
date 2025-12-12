@@ -3,6 +3,7 @@ import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'widgets/movie_list.dart';
 import 'package:carousel_slider/carousel_slider.dart' as cs;
 import 'movie_detail_screen.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -75,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Watchlix', style: TextStyle(color: Colors.white)),
-        backgroundColor: Colors.black,
+        backgroundColor: const Color.fromARGB(255, 237, 4, 113),
         elevation: 0,
       ),
         body: Container(
@@ -199,7 +200,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: () {
         // Navigasi ke halaman detail
-        Navigator.push(
+         context.go('/detail/$title?poster=$imageUrl');(
           context,
           MaterialPageRoute(
             builder: (context) => MovieDetailScreen(

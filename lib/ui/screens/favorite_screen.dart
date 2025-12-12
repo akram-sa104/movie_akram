@@ -16,7 +16,7 @@ class FavoriteScreen extends ConsumerWidget {
         'Your Favorites',
         style: TextStyle(color: Colors.white),
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: const Color.fromARGB(255, 235, 6, 113),
     ),
     body: Container(
       decoration: const BoxDecoration(
@@ -42,7 +42,7 @@ class FavoriteScreen extends ConsumerWidget {
    return Scaffold(
   appBar: AppBar(
     title: const Text('Your Favorites', style: TextStyle(color: Colors.white)),
-    backgroundColor: Colors.black,
+    backgroundColor: const Color.fromARGB(255, 232, 5, 122),
   ),
   body: Container(
     decoration: const BoxDecoration(

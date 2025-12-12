@@ -85,7 +85,7 @@ class _GenreScreenState extends ConsumerState<GenreScreen> {
         elevation: 0,
         leading: selectedGenre != null
             ? IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.white),
+                icon: const Icon(Icons.arrow_back, color: Color.fromARGB(255, 12, 12, 12)),
                 onPressed: () => setState(() => selectedGenre = null),
               )
             : null,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../movie_detail_screen.dart';
+import 'package:go_router/go_router.dart';
 
 class MovieList extends StatelessWidget {
   final String title;
@@ -41,7 +42,7 @@ class MovieList extends StatelessWidget {
 
                 return GestureDetector(
                   onTap: () {
-                    Navigator.push(
+                    context.go('/detail/$title?poster=$poster');(
                       context,
                       MaterialPageRoute(
                         builder: (context) => MovieDetailScreen(

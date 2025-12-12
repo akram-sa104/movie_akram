@@ -3,44 +3,53 @@ import 'package:flutter/material.dart';
 import 'favorite_screen.dart';
 import 'genre_screen.dart';
 import 'home_screen.dart';
+import 'package:go_router/go_router.dart';
 
-class MainScreen extends StatefulWidget {
+class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
-  @override
-  State<MainScreen> createState() => _MainScreenState();
-}
-
-class _MainScreenState extends State<MainScreen> {
-  int _selectedIndex = 0;
-  final List _screens = [HomeScreen(), GenreScreen(), FavoriteScreen()];
-
-  void _onItemTap(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
+  static final List<Widget> pages = [
+    HomeScreen(),
+    GenreScreen(),
+    FavoriteScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
+    final index = _getIndexFromLocation(context);
+
     return Scaffold(
-      body: SafeArea(child: _screens.elementAt(_selectedIndex)),
+      body: SafeArea(child: pages[index]),
       bottomNavigationBar: BottomNavigationBar(
-        items: [
+        currentIndex: index,
+        onTap: (i) => _onTap(i, context),
+        items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.music_note_rounded),
-            label: 'Genre',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite),
-            label: 'Favorite',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.category), label: 'Genre'),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Favorite'),
         ],
-        onTap: _onItemTap,
-        currentIndex: _selectedIndex,
-        selectedItemColor: Colors.amber,
       ),
     );
+  }
+
+  int _getIndexFromLocation(BuildContext context) {
+    final location = GoRouterState.of(context).uri.toString();
+    if (location.startsWith('/genre')) return 1;
+    if (location.startsWith('/favorite')) return 2;
+    return 0;
+  }
+
+  void _onTap(int index, BuildContext context) {
+    switch (index) {
+      case 0:
+        context.go('/');
+        break;
+      case 1:
+        context.go('/genre');
+        break;
+      case 2:
+        context.go('/favorite');
+        break;
+    }
   }
 }
