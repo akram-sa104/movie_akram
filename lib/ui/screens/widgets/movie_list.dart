@@ -43,6 +43,20 @@ class MovieList extends StatelessWidget {
                 return GestureDetector(
                   onTap: () {
                     context.go('/detail/$title?poster=$poster');(
+                      child: Hero(
+                      tag: poster, 
+                      child: Container(
+                        width: 130,
+                        margin: const EdgeInsets.only(left: 16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          image: DecorationImage(
+                            image: AssetImage(poster),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                    ),
                       context,
                       MaterialPageRoute(
                         builder: (context) => MovieDetailScreen(

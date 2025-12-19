@@ -5,10 +5,16 @@ import '../ui/screens/main_screen.dart';
 import '../ui/screens/movie_detail_screen.dart';
 import '../ui/screens/genre_screen.dart';
 import '../ui/screens/favorite_screen.dart';
+import '../ui/screens/splash_screen.dart';
 
 final appRouter = GoRouter(
+  initialLocation: '/splash',
   routes: [
-    // ROOT → MainScreen (berisi bottom navigation)
+    GoRoute(
+      path: '/splash',
+      builder: (context, state) => const SplashScreen(),
+    ),
+
     GoRoute(
       path: '/',
       builder: (context, state) => const MainScreen(),

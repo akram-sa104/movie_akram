@@ -42,7 +42,10 @@ class MovieDetailScreen extends ConsumerWidget {
           children: [
             Stack(
               children: [
-                Image.asset(poster, fit: BoxFit.cover, height: 400, width: double.infinity),
+                Hero(
+      tag: poster,
+      child:Image.asset(poster, fit: BoxFit.cover, height: 400, width: double.infinity),
+                ),
                 Container(
                   height: 400,
                   decoration: const BoxDecoration(
@@ -63,21 +66,41 @@ class MovieDetailScreen extends ConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                      ),
+            Expanded(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0.0, end: 1.0),
+                duration: const Duration(milliseconds: 800),
+                curve: Curves.easeOut, // [cite: 93]
+                builder: (context, value, child) {
+                  return Opacity(
+                    opacity: value,
+                    child: Padding(
+                      padding: EdgeInsets.only(top: (1 - value) * 20), // Efek bergeser ke atas
+                      child: child,
                     ),
+                  );
+                },
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
                   ),
+                ),
+              ),
+            ),
+
                   IconButton(
-                    icon: Icon(
+                    icon: AnimatedScale(
+                    scale: isFavorite ? 1.2 : 1.0, 
+                      duration: const Duration(milliseconds: 300), 
+                      curve: Curves.bounceOut, 
+                    child: Icon(
                       isFavorite ? Icons.favorite : Icons.favorite_border,
                       color: Colors.pinkAccent,
                       size: 30,
+                    ),
                     ),
                     onPressed: () {
                       ref.read(favoriteProvider.notifier).toggleFavorite(title);

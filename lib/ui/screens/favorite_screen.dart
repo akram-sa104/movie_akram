@@ -55,13 +55,17 @@ class FavoriteScreen extends ConsumerWidget {
         end: Alignment.bottomCenter,
       ),
     ),
+    
     child: ListView.builder(
       padding: const EdgeInsets.all(12),
       itemCount: favorites.length,
       itemBuilder: (context, index) {
         final title = favorites.elementAt(index);
 
-        return Card(
+            return AnimatedOpacity(
+        opacity: 1.0, // Anda bisa mengontrol ini dengan state jika ingin fade saat load
+        duration: const Duration(milliseconds: 500), // [cite: 61]
+        child: Card(
           color: Colors.white.withOpacity(0.1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -74,6 +78,7 @@ class FavoriteScreen extends ConsumerWidget {
               icon: const Icon(Icons.delete, color: Colors.red),
               onPressed: () =>
                   ref.read(favoriteProvider.notifier).toggleFavorite(title),
+            ),
             ),
           ),
         );
